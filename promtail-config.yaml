@@ -1,0 +1,50 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: "product-service-logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: product-service
+          __path__: /var/log/apps/product/*.log
+
+  - job_name: "order-service-logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: order-service
+          __path__: /var/log/apps/order/*.log
+
+  - job_name: "inventory-service-logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: inventory-service
+          __path__: /var/log/apps/inventory/*.log
+
+  - job_name: "api-gateway-logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: api-gateway
+          __path__: /var/log/apps/api-gateway/*.log
+
+  - job_name: "discovery-server-logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: discovery-server
+          __path__: /var/log/apps/discovery/*.log

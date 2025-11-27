@@ -1,0 +1,21 @@
+# Maven target
+target/
+**/target/
+
+# IntelliJ / STS / Eclipse
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+
+# Docker
+**/data/
+**/mysql/
+
+# Eclipse workspace files
+.metadata/
